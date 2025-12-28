@@ -1,0 +1,49 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "role": "patient",
+      "firstName": "Ahmed",
+      "lastName": "Ali",
+      "email": "ahmed@gmail.com",
+      "phone": "01012345678",
+      "password": "123456",
+      "dateOfBirth": "1998-05-12",
+      "gender": "male",
+      "bloodType": "O+",
+      "createdAt": "2025-01-01",
+      "isActive": true
+    },
+    {
+      "id": "2",
+      "role": "doctor",
+      "firstName": "Sara",
+      "lastName": "Hassan",
+      "email": "sara@clinic.com",
+      "phone": "01198765432",
+      "password": "123456",
+      "specialty": "Cardiology",
+      "licenseNumber": "DOC-554433",
+      "yearsOfExperience": 8,
+      "consultationFee": 300,
+      "bio": "Experienced cardiologist with 8 years of practice.",
+      "createdAt": "2025-01-02",
+      "isActive": true
+    },
+    {
+      "id": "3",
+      "role": "admin",
+      "firstName": "Admin",
+      "lastName": "User",
+      "email": "admin@health.com",
+      "password": "admin123",
+      "permissions": [
+        "users",
+        "appointments",
+        "reports"
+      ],
+      "createdAt": "2025-01-01",
+      "isActive": true
+    }
+  ]
+}

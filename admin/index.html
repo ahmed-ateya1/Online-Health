@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heartbeat"></i>
+            <span>HealthCare+</span>
+        </div>
+        <div class="nav-user">
+            <span id="userName">Welcome, Admin</span>
+            <button id="logoutBtn" class="btn btn-danger btn-sm">Logout</button>
+        </div>
+    </nav>
+
+    <div style="padding-top: 100px;" class="container">
+        <div class="card">
+            <div class="card-header">
+                <h3>Admin Control Panel</h3>
+            </div>
+            <div class="card-body">
+                <p>System management and user approvals.</p>
+                <div class="mt-4">
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <div class="feature-card">
+                            <i class="fas fa-user-check" style="font-size: 2rem; color: var(--warning-color);"></i>
+                            <h4 class="mt-2">Doctor Approvals</h4>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-users-cog" style="font-size: 2rem; color: var(--info-color);"></i>
+                            <h4 class="mt-2">Manage Users</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const currentUser = JSON.parse(sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser'));
+        if (!currentUser || currentUser.role !== 'admin') {
+            window.location.href = '../Authentication/login.html';
+        } else {
+            document.getElementById('userName').textContent = `Admin: ${currentUser.firstName}`;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            sessionStorage.removeItem('currentUser');
+            localStorage.removeItem('currentUser');
+            window.location.href = '../Authentication/login.html';
+        });
+    </script>
+</body>
+
+</html>
