@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescriptions - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>HealthCare+</span>
+                </a>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar" id="userAvatar">JD</div>
+                <div class="sidebar-user-info">
+                    <h4 id="userName">John Doe</h4>
+                    <span>Patient</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="menu-section-title">Main</div>
+                    <a href="dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="menu-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span>
+                    </a>
+                    <a href="book-appointment.html" class="menu-item">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Book Appointment</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Health</div>
+                    <a href="medical-records.html" class="menu-item">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Medical Records</span>
+                    </a>
+                    <a href="prescriptions.html" class="menu-item active">
+                        <i class="fas fa-prescription"></i>
+                        <span>Prescriptions</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Account</div>
+                    <a href="profile.html" class="menu-item">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <button class="btn btn-outline" id="sidebarToggle" style="display: none;">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>My Prescriptions</h1>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <div class="tab-list">
+                        <button class="tab-item active" data-tab="active">Active Prescriptions</button>
+                        <button class="tab-item" data-tab="past">Past Prescriptions</button>
+                    </div>
+                </div>
+
+                <!-- Active Prescriptions -->
+                <div class="tab-content active" id="active">
+                    <div id="activePrescriptions">
+                        <!-- Prescriptions will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Past Prescriptions -->
+                <div class="tab-content" id="past">
+                    <div id="pastPrescriptions">
+                        <!-- Prescriptions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/prescriptions.js"></script>
+</body>
+
+</html>

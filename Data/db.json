@@ -4,13 +4,16 @@
       "id": "1",
       "role": "patient",
       "firstName": "Ahmed",
-      "lastName": "Ali",
+      "lastName": "Ateya",
       "email": "ahmed@gmail.com",
       "phone": "01012345678",
       "password": "123456",
       "dateOfBirth": "1998-05-12",
       "gender": "male",
       "bloodType": "O+",
+      "allergies": "Penicillin, Dust",
+      "address": "Cairo",
+      "emergencyContact": "01099998888",
       "createdAt": "2025-01-01",
       "isActive": true
     },
@@ -27,6 +30,20 @@
       "yearsOfExperience": 8,
       "consultationFee": 300,
       "bio": "Experienced cardiologist with 8 years of practice.",
+      "availableDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "availableSlots": [
+        "09:00",
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
       "createdAt": "2025-01-02",
       "isActive": true
     },
@@ -44,6 +61,332 @@
       ],
       "createdAt": "2025-01-01",
       "isActive": true
+    },
+    {
+      "id": "4",
+      "role": "doctor",
+      "firstName": "Mohamed",
+      "lastName": "Kamal",
+      "email": "mohamed@clinic.com",
+      "phone": "01155566677",
+      "password": "123456",
+      "specialty": "General Practice",
+      "licenseNumber": "DOC-112233",
+      "yearsOfExperience": 12,
+      "consultationFee": 200,
+      "bio": "General practitioner with extensive experience in family medicine.",
+      "availableDays": [
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "availableSlots": [
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:00",
+        "12:00",
+        "14:00",
+        "15:00"
+      ],
+      "createdAt": "2025-01-03",
+      "isActive": true
+    },
+    {
+      "id": "5",
+      "role": "doctor",
+      "firstName": "Fatima",
+      "lastName": "Ahmed",
+      "email": "fatima@clinic.com",
+      "phone": "01122334455",
+      "password": "123456",
+      "specialty": "Dermatology",
+      "licenseNumber": "DOC-445566",
+      "yearsOfExperience": 6,
+      "consultationFee": 350,
+      "bio": "Specialized dermatologist focusing on skin health and cosmetic treatments.",
+      "availableDays": [
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "availableSlots": [
+        "10:00",
+        "11:00",
+        "12:00",
+        "15:00",
+        "16:00",
+        "17:00"
+      ],
+      "createdAt": "2025-01-04",
+      "isActive": true
+    },
+    {
+      "id": "6",
+      "role": "doctor",
+      "firstName": "Khaled",
+      "lastName": "Ibrahim",
+      "email": "khaled@clinic.com",
+      "phone": "01188899900",
+      "password": "123456",
+      "specialty": "Pediatrics",
+      "licenseNumber": "DOC-778899",
+      "yearsOfExperience": 10,
+      "consultationFee": 250,
+      "bio": "Pediatrician dedicated to children's health and development.",
+      "availableDays": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Saturday"
+      ],
+      "availableSlots": [
+        "09:00",
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00"
+      ],
+      "createdAt": "2025-01-05",
+      "isActive": true
+    },
+    {
+      "id": "7d1d",
+      "role": "patient",
+      "firstName": "aaa",
+      "lastName": "aaa",
+      "email": "ahm@gmail.com",
+      "phone": "01211958091",
+      "password": "123456",
+      "dateOfBirth": "2025-12-09",
+      "gender": "male",
+      "bloodType": "A+",
+      "createdAt": "2025-12-29",
+      "isActive": true
+    }
+  ],
+  "appointments": [
+    {
+      "id": "apt1",
+      "patientId": "1",
+      "doctorId": "2",
+      "date": "2025-01-05",
+      "time": "10:00",
+      "type": "consultation",
+      "reason": "Regular heart checkup",
+      "notes": "Patient has history of high blood pressure",
+      "status": "completed",
+      "createdAt": "2025-01-01"
+    },
+    {
+      "id": "apt2",
+      "patientId": "1",
+      "doctorId": "4",
+      "date": "2025-01-10",
+      "time": "09:00",
+      "type": "checkup",
+      "reason": "Annual health checkup",
+      "notes": "",
+      "status": "completed",
+      "createdAt": "2025-01-05"
+    },
+    {
+      "id": "apt3",
+      "patientId": "1",
+      "doctorId": "2",
+      "date": "2025-01-15",
+      "time": "14:00",
+      "type": "follow-up",
+      "reason": "Follow-up on blood pressure medication",
+      "notes": "Check medication effectiveness",
+      "status": "cancelled",
+      "createdAt": "2025-01-08"
+    },
+    {
+      "id": "apt4",
+      "patientId": "1",
+      "doctorId": "5",
+      "date": "2026-01-05",
+      "time": "11:00",
+      "type": "consultation",
+      "reason": "Skin rash examination",
+      "notes": "",
+      "status": "cancelled",
+      "createdAt": "2025-12-28"
+    },
+    {
+      "id": "apt5",
+      "patientId": "1",
+      "doctorId": "4",
+      "date": "2026-01-08",
+      "time": "10:00",
+      "type": "checkup",
+      "reason": "General health checkup",
+      "notes": "Bring previous lab results",
+      "status": "cancelled",
+      "createdAt": "2025-12-29"
+    },
+    {
+      "id": "aptmjrsgxllp5beyvbb4y",
+      "patientId": "1",
+      "doctorId": "2",
+      "date": "2025-12-30",
+      "time": "10:00",
+      "type": "consultation",
+      "reason": "Ahmed Ateya wow",
+      "notes": "aaaaaaaaaa",
+      "status": "cancelled",
+      "createdAt": "2025-12-29"
+    },
+    {
+      "id": "aptmjrshss0x1xos6j7ufg",
+      "patientId": "1",
+      "doctorId": "4",
+      "date": "2026-01-05",
+      "time": "08:00",
+      "type": "consultation",
+      "reason": "aaaa",
+      "notes": "aaaa",
+      "status": "cancelled",
+      "createdAt": "2025-12-29"
+    },
+    {
+      "id": "aptmjrsm01wqkmak9jw4r",
+      "patientId": "1",
+      "doctorId": "6",
+      "date": "2025-12-30",
+      "time": "10:00",
+      "type": "consultation",
+      "reason": "aaaaaa",
+      "notes": "aaa",
+      "status": "cancelled",
+      "createdAt": "2025-12-29"
+    },
+    {
+      "id": "aptmjrssnroan2f8ihwqgk",
+      "patientId": "1",
+      "doctorId": "2",
+      "date": "2026-01-13",
+      "time": "10:00",
+      "type": "consultation",
+      "reason": "aaaaaaaaa",
+      "notes": "aaaaaaaaaaaaa",
+      "status": "scheduled",
+      "createdAt": "2025-12-29"
+    }
+  ],
+  "medicalRecords": [
+    {
+      "id": "rec1",
+      "patientId": "1",
+      "doctorId": "2",
+      "appointmentId": "apt1",
+      "date": "2025-01-05",
+      "type": "Consultation",
+      "diagnosis": "Mild hypertension",
+      "symptoms": "Occasional headaches, elevated blood pressure readings",
+      "treatment": "Prescribed Lisinopril 10mg daily, recommended lifestyle changes",
+      "notes": "Patient advised to reduce salt intake and exercise regularly. Follow-up in 2 weeks.",
+      "vitals": {
+        "bloodPressure": "140/90",
+        "heartRate": "78",
+        "temperature": "36.8",
+        "weight": "82"
+      },
+      "createdAt": "2025-01-05"
+    },
+    {
+      "id": "rec2",
+      "patientId": "1",
+      "doctorId": "4",
+      "appointmentId": "apt2",
+      "date": "2025-01-10",
+      "type": "Checkup",
+      "diagnosis": "Generally healthy",
+      "symptoms": "None reported",
+      "treatment": "No treatment required, continue current medications",
+      "notes": "Annual checkup completed. All vitals within normal range. Recommended to continue blood pressure monitoring.",
+      "vitals": {
+        "bloodPressure": "130/85",
+        "heartRate": "72",
+        "temperature": "36.5",
+        "weight": "81"
+      },
+      "createdAt": "2025-01-10"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "pres1",
+      "patientId": "1",
+      "doctorId": "2",
+      "recordId": "rec1",
+      "date": "2025-01-05",
+      "medications": [
+        {
+          "name": "Lisinopril",
+          "dosage": "10mg",
+          "frequency": "Once daily",
+          "duration": "30 days",
+          "instructions": "Take in the morning with water"
+        },
+        {
+          "name": "Aspirin",
+          "dosage": "81mg",
+          "frequency": "Once daily",
+          "duration": "30 days",
+          "instructions": "Take with food"
+        }
+      ],
+      "status": "active",
+      "refillsRemaining": 2,
+      "expiryDate": "2025-07-05",
+      "notes": "Monitor blood pressure daily. Contact if experiencing dizziness or cough.",
+      "createdAt": "2025-01-05"
+    },
+    {
+      "id": "pres2",
+      "patientId": "1",
+      "doctorId": "4",
+      "recordId": "rec2",
+      "date": "2025-01-10",
+      "medications": [
+        {
+          "name": "Vitamin D3",
+          "dosage": "1000 IU",
+          "frequency": "Once daily",
+          "duration": "90 days",
+          "instructions": "Take with breakfast"
+        }
+      ],
+      "status": "active",
+      "refillsRemaining": 3,
+      "expiryDate": "2025-10-10",
+      "notes": "Vitamin D supplementation for deficiency.",
+      "createdAt": "2025-01-10"
+    },
+    {
+      "id": "pres3",
+      "patientId": "1",
+      "doctorId": "2",
+      "recordId": "rec1",
+      "date": "2024-06-15",
+      "medications": [
+        {
+          "name": "Amlodipine",
+          "dosage": "5mg",
+          "frequency": "Once daily",
+          "duration": "30 days",
+          "instructions": "Take at bedtime"
+        }
+      ],
+      "status": "expired",
+      "refillsRemaining": 0,
+      "expiryDate": "2024-12-15",
+      "notes": "Discontinued - switched to Lisinopril.",
+      "createdAt": "2024-06-15"
     }
   ]
 }

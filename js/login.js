@@ -53,7 +53,7 @@ const redirectByRole = (user) => {
             window.location.href = '../doctor/index.html';
             break;
         case 'patient':
-            window.location.href = '../patient/index.html';
+            window.location.href = '../patient/dashboard.html';
             break;
         default:
             window.location.href = '../index.html';

@@ -1,4 +1,3 @@
-
 .auth-page {
     min-height: 100vh;
     display: flex;
@@ -723,6 +722,7 @@
     background-color: var(--bg-primary);
     border-radius: var(--border-radius);
     overflow: hidden;
+    border: 1px solid var(--border-color);
 }
 
 .calendar-header {
@@ -736,6 +736,7 @@
 
 .calendar-header h3 {
     font-size: 1.1rem;
+    margin: 0;
 }
 
 .calendar-header button {
@@ -750,6 +751,7 @@
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
+    background-color: var(--bg-primary);
 }
 
 .calendar-day-name {
@@ -758,13 +760,20 @@
     font-weight: 600;
     font-size: 0.8rem;
     color: var(--text-muted);
+    background-color: var(--bg-secondary);
 }
+
+
 
 .calendar-day {
     padding: 10px;
     text-align: center;
     cursor: pointer;
     transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
 }
 
 .calendar-day:hover {
@@ -1050,4 +1059,196 @@
         width: 2px;
         height: 30px;
     }
+}
+
+/* ========================================
+   Additional Patient Booking Styles
+   ======================================== */
+
+.doctor-select-card {
+    position: relative;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-primary);
+}
+
+.doctor-select-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+.doctor-select-card.selected {
+    border-color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+.time-slot.booked {
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    position: relative;
+}
+
+.time-slot .booked-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--danger-color);
+}
+
+/* Appointment Cards */
+.appointment-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    background: var(--bg-primary);
+}
+
+.appointment-card .appointment-date {
+    text-align: center;
+    padding: 10px 15px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: var(--border-radius);
+    min-width: 60px;
+}
+
+.appointment-card .appointment-date .day {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.appointment-card .appointment-date .month {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+.appointment-card .appointment-info {
+    flex: 1;
+}
+
+.appointment-card .appointment-info h4 {
+    margin: 0 0 5px 0;
+}
+
+.appointment-card .appointment-info p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Record Cards */
+.record-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    background: var(--bg-primary);
+}
+
+.record-card .record-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.25rem;
+}
+
+.record-card .record-info {
+    flex: 1;
+}
+
+.record-card .record-info h4 {
+    margin: 0 0 5px 0;
+}
+
+.record-card .record-info p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.record-card .diagnosis-text {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding: 5px 10px;
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+}
+
+/* Summary Items */
+.summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item .summary-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+}
+
+.summary-item .summary-content h4 {
+    margin: 0 0 5px 0;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.summary-item .summary-content p {
+    margin: 0;
+}
+
+/* Empty States */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    margin-bottom: 15px;
+}
+
+/* Loading State */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.loading i {
+    font-size: 2rem;
+    margin-bottom: 10px;
 }

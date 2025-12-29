@@ -42,7 +42,7 @@
             <p>Experience seamless healthcare management with our comprehensive online health system. Book appointments,
                 manage records, and connect with top healthcare professionals.</p>
             <div class="hero-buttons">
-                <a href="Authentication/register.html" class="btn btn-primary btn-lg">Get Started</a>
+                <a href="Authentication/register.html" class="btn btn-primary btn-lg" id="getStartedBtn">Get Started</a>
                 <a href="pages/about.html" class="btn btn-outline btn-lg">Learn More</a>
             </div>
         </div>
@@ -216,6 +216,73 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        // Check if user is logged in and update navigation
+        document.addEventListener('DOMContentLoaded', function () {
+            const userStr = sessionStorage.getItem('currentUser') || localStorage.getItem('currentUser');
+            const navAuth = document.getElementById('navAuth');
+            const navUser = document.getElementById('navUser');
+            const userGreeting = document.getElementById('userGreeting');
+            const dashboardLink = document.getElementById('dashboardLink');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const getStartedBtn = document.getElementById('getStartedBtn');
+
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    if (user && user.firstName) {
+                        // User is logged in
+                        navAuth.style.display = 'none';
+                        navUser.style.display = 'flex';
+                        userGreeting.textContent = `Welcome, ${user.firstName}`;
+
+                        // Set dashboard link based on role
+                        let dashboardUrl = 'patient/dashboard.html';
+                        switch (user.role) {
+                            case 'admin':
+                                dashboardUrl = 'admin/index.html';
+                                break;
+                            case 'doctor':
+                                dashboardUrl = 'doctor/index.html';
+                                break;
+                            case 'patient':
+                                dashboardUrl = 'patient/dashboard.html';
+                                break;
+                        }
+
+                        dashboardLink.href = dashboardUrl;
+
+                        // Update Get Started button to go to dashboard
+                        if (getStartedBtn) {
+                            getStartedBtn.href = dashboardUrl;
+                            getStartedBtn.textContent = 'Go to Dashboard';
+                        }
+                    }
+                } catch (e) {
+                    console.error('Error parsing user data:', e);
+                }
+            }
+
+            // Logout functionality
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function () {
+                    sessionStorage.removeItem('currentUser');
+                    localStorage.removeItem('currentUser');
+                    window.location.reload();
+                });
+            }
+
+            // Mobile nav toggle
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (navToggle) {
+                navToggle.addEventListener('click', function () {
+                    navLinks.classList.toggle('active');
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>

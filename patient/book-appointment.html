@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - HealthCare+</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>HealthCare+</span>
+                </a>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar" id="userAvatar">JD</div>
+                <div class="sidebar-user-info">
+                    <h4 id="userName">John Doe</h4>
+                    <span>Patient</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <div class="menu-section-title">Main</div>
+                    <a href="dashboard.html" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="appointments.html" class="menu-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span>
+                    </a>
+                    <a href="book-appointment.html" class="menu-item active">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Book Appointment</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Health</div>
+                    <a href="medical-records.html" class="menu-item">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Medical Records</span>
+                    </a>
+                    <a href="prescriptions.html" class="menu-item">
+                        <i class="fas fa-prescription"></i>
+                        <span>Prescriptions</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <div class="menu-section-title">Account</div>
+                    <a href="profile.html" class="menu-item">
+                        <i class="fas fa-user"></i>
+                        <span>My Profile</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <div>
+                    <button class="btn btn-outline" id="sidebarToggle" style="display: none;">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Book Appointment</h1>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                
+
+                <div class="dashboard-section step-content" id="step1">
+                    <div class="section-header">
+                        <h2>Select a Doctor</h2>
+                    </div>
+
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+                            <select id="specialtyFilter" class="form-control form-select">
+                                <option value="">All Specialties</option>
+                                <option value="General Practice">General Practice</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Dermatology">Dermatology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0; flex: 2; min-width: 200px;">
+                            <div class="input-group">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchDoctor" class="form-control"
+                                    placeholder="Search by name...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Doctors Grid -->
+                    <div class="doctors-grid" id="doctorsGrid">
+                        <!-- Doctors will be loaded here -->
+                    </div>
+
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button class="btn btn-primary" id="nextStep1" disabled>
+                            Next: Choose Date & Time <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Date & Time -->
+                <div class="dashboard-section step-content" id="step2" style="display: none;">
+                    <div class="section-header">
+                        <h2>Choose Date & Time</h2>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <!-- Calendar -->
+                        <div>
+                            <h3 style="margin-bottom: 15px;">Select Date</h3>
+                            <div class="calendar" id="calendar">
+                                <!-- Calendar will be generated here -->
+                            </div>
+                        </div>
+
+                        <!-- Time Slots -->
+                        <div>
+                            <h3 style="margin-bottom: 15px;">Available Time Slots</h3>
+                            <div id="selectedDateDisplay" style="margin-bottom: 15px; color: var(--text-secondary);">
+                                Please select a date
+                            </div>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Time slots will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-outline" id="prevStep2">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="nextStep2" disabled>
+                            Next: Confirm Booking <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirm Booking -->
+                <div class="dashboard-section step-content" id="step3" style="display: none;">
+                    <div class="section-header">
+                        <h2>Confirm Your Appointment</h2>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <!-- Appointment Summary -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Appointment Details</h3>
+                            </div>
+                            <div class="card-body" id="appointmentSummary">
+                                <!-- Summary will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Additional Info -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Additional Information</h3>
+                            </div>
+                            <div class="card-body">
+                                <form id="bookingForm">
+                                    <div class="form-group">
+                                        <label for="appointmentType">Appointment Type</label>
+                                        <select id="appointmentType" name="type" class="form-control form-select"
+                                            required>
+                                            <option value="consultation">Consultation</option>
+                                            <option value="follow-up">Follow-up</option>
+                                            <option value="checkup">General Checkup</option>
+                                            <option value="emergency">Emergency</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="reason">Reason for Visit</label>
+                                        <textarea id="reason" name="reason" class="form-control" rows="4"
+                                            placeholder="Please describe your symptoms or reason for this appointment..."
+                                            required></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="notes">Additional Notes (Optional)</label>
+                                        <textarea id="notes" name="notes" class="form-control" rows="2"
+                                            placeholder="Any additional information for the doctor..."></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; justify-content: space-between;">
+                        <button class="btn btn-outline" id="prevStep3">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary btn-lg" id="confirmBooking">
+                            <i class="fas fa-check"></i> Confirm Appointment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Success Message (Hidden by default) -->
+                <div class="dashboard-section" id="successMessage" style="display: none;">
+                    <div style="text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-check-circle"
+                            style="font-size: 5rem; color: var(--success-color); margin-bottom: 20px;"></i>
+                        <h2>Appointment Booked Successfully!</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 30px;">
+                            Your appointment has been scheduled. You will receive a confirmation shortly.
+                        </p>
+                        <div style="display: flex; gap: 15px; justify-content: center;">
+                            <a href="appointments.html" class="btn btn-primary">View Appointments</a>
+                            <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/book-appointment.js"></script>
+</body>
+
+</html>
