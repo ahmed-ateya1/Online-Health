@@ -1,0 +1,51 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "System Admin",
+      "email": "admin@gmail.com",
+      "password": "123123",
+      "role": "admin",
+      "approved": true,
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "ea74",
+      "name": "Ahmed Ateya",
+      "email": "a@gmail.com",
+      "password": "123456",
+      "role": "patient",
+      "approved": true,
+      "specialty": null,
+      "createdAt": "2025-12-30T00:49:24.652Z",
+      "phone": "01211958091",
+      "address": "Cairo"
+    },
+    {
+      "id": "14aa",
+      "name": "Ahmed Ragab",
+      "email": "doctor@gmail.com",
+      "password": "123456",
+      "role": "doctor",
+      "approved": true,
+      "specialty": "Neurology",
+      "createdAt": "2025-12-30T00:50:30.245Z"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "565a",
+      "patientId": "ea74",
+      "patientName": "Ahmed Ateya",
+      "doctorId": "14aa",
+      "doctorName": "Ahmed Ragab",
+      "doctorSpecialty": "Neurology",
+      "date": "2025-12-31",
+      "time": "07:52",
+      "reason": "aaaa",
+      "status": "pending",
+      "createdAt": "2025-12-30T00:52:43.166Z"
+    }
+  ],
+  "medicalRecords": []
+}
