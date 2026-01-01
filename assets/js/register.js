@@ -1,6 +1,4 @@
-// Register Page JavaScript
 
-// Medical Specialties List
 const SPECIALTIES = [
     'General Practice',
     'Internal Medicine',
@@ -29,7 +27,6 @@ const SPECIALTIES = [
     'Physical Therapy'
 ];
 
-// Populate specialty dropdown
 function populateSpecialties() {
     const select = document.getElementById('specialty');
     select.innerHTML = '<option value="">Select Specialty</option>';
@@ -45,7 +42,6 @@ document.addEventListener('DOMContentLoaded', function () {
     populateSpecialties();
 });
 
-// Show/hide specialty field for doctors
 document.getElementById('role').addEventListener('change', function () {
     document.getElementById('specialtyGroup').style.display = this.value === 'doctor' ? 'block' : 'none';
     if (this.value === 'doctor') {
@@ -53,7 +49,6 @@ document.getElementById('role').addEventListener('change', function () {
     }
 });
 
-// Register handler
 document.getElementById('registerBtn').addEventListener('click', async function () {
     const name = document.getElementById('name').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -62,7 +57,6 @@ document.getElementById('registerBtn').addEventListener('click', async function 
     const role = document.getElementById('role').value;
     const specialty = document.getElementById('specialty').value;
 
-    // Validate
     if (!name || !email || !password || !confirmPassword || !role) {
         Toast.error('Please fill in all required fields');
         return;
@@ -80,21 +74,18 @@ document.getElementById('registerBtn').addEventListener('click', async function 
         return;
     }
 
-    // Validate email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
         Toast.error('Please enter a valid email address');
         return;
     }
 
-    // Check existing email
     const existingUser = await DB.findUser(email);
     if (existingUser) {
         Toast.error('Email already registered');
         return;
     }
 
-    // Create user
     await DB.addUser({
         name: name,
         email: email,
@@ -104,7 +95,6 @@ document.getElementById('registerBtn').addEventListener('click', async function 
         specialty: role === 'doctor' ? specialty : null
     });
 
-    // Success
     const msg = role === 'doctor'
         ? 'Registration successful! Pending admin approval.'
         : 'Registration successful! Redirecting to login...';
@@ -112,7 +102,6 @@ document.getElementById('registerBtn').addEventListener('click', async function 
     setTimeout(() => window.location.href = 'index.html', 2000);
 });
 
-// Enter key support
 document.addEventListener('keypress', function (e) {
     if (e.key === 'Enter') {
         document.getElementById('registerBtn').click();

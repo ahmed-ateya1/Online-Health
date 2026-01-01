@@ -30,6 +30,16 @@
       "approved": true,
       "specialty": "Neurology",
       "createdAt": "2025-12-30T00:50:30.245Z"
+    },
+    {
+      "id": "ec1b",
+      "name": "Ahmed Ateya",
+      "email": "ahmed@gmail.com",
+      "password": "123456",
+      "role": "patient",
+      "approved": true,
+      "specialty": null,
+      "createdAt": "2026-01-01T22:01:28.347Z"
     }
   ],
   "appointments": [

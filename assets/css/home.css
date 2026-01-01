@@ -1,4 +1,3 @@
-/* Home Page Styles */
 * {
     margin: 0;
     padding: 0;
@@ -16,7 +15,6 @@ body {
     line-height: 1.6;
 }
 
-/* Navigation */
 .navbar {
     position: fixed;
     top: 0;
@@ -100,6 +98,21 @@ body {
 .nav-auth {
     display: flex;
     gap: 15px;
+    align-items: center;
+}
+
+.nav-user {
+    gap: 15px;
+}
+
+.user-greeting {
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.navbar.scrolled .user-greeting {
+    color: #333;
 }
 
 .btn-login {
@@ -141,6 +154,32 @@ body {
 
 .navbar.scrolled .btn-register {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-logout {
+    text-decoration: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: white;
+}
+
+.navbar.scrolled .btn-logout {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.navbar.scrolled .btn-logout:hover {
+    background: #dc3545;
     color: white;
 }
 
@@ -878,7 +917,8 @@ body {
 @media (max-width: 768px) {
 
     .nav-links,
-    .nav-auth {
+    .nav-auth,
+    .nav-user {
         display: none;
         position: absolute;
         top: 100%;
@@ -891,7 +931,8 @@ body {
     }
 
     .nav-links.active,
-    .nav-auth.active {
+    .nav-auth.active,
+    .nav-user.active {
         display: flex;
     }
 
@@ -900,12 +941,23 @@ body {
         padding: 10px 0;
     }
 
-    .nav-auth {
+    .nav-auth,
+    .nav-user {
         top: calc(100% + 200px);
     }
 
     .btn-login {
         color: #667eea;
+    }
+
+    .btn-logout {
+        color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .user-greeting {
+        color: #333;
+        font-size: 16px;
     }
 
     .nav-toggle {

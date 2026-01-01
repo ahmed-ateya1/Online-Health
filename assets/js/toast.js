@@ -1,4 +1,3 @@
-// Toast Notification System
 const Toast = {
     container: null,
 
@@ -72,7 +71,6 @@ const Toast = {
             ">×</button>
         `;
 
-        // Add animation keyframes if not exists
         if (!document.getElementById('toast-styles')) {
             const style = document.createElement('style');
             style.id = 'toast-styles';
@@ -91,7 +89,6 @@ const Toast = {
 
         this.container.appendChild(toast);
 
-        // Auto remove
         setTimeout(() => {
             toast.style.animation = 'slideOut 0.3s ease';
             setTimeout(() => toast.remove(), 300);

@@ -1,8 +1,6 @@
-// Simple Data Manager - Uses JSON Server as backend
 const API_URL = 'http://localhost:3000';
 
 const DB = {
-    // Users
     async getUsers() {
         const res = await fetch(`${API_URL}/users`);
         return res.json();
@@ -46,7 +44,6 @@ const DB = {
         return users.filter(u => u.role === 'patient');
     },
 
-    // Current User (Session) - still uses localStorage for session
     getCurrentUser() {
         return JSON.parse(localStorage.getItem('currentUser') || 'null');
     },
@@ -59,7 +56,6 @@ const DB = {
         localStorage.removeItem('currentUser');
     },
 
-    // Appointments
     async getAppointments() {
         const res = await fetch(`${API_URL}/appointments`);
         return res.json();
@@ -84,7 +80,6 @@ const DB = {
         return res.json();
     },
 
-    // Medical Records
     async getMedicalRecords() {
         const res = await fetch(`${API_URL}/medicalRecords`);
         return res.json();

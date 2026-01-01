@@ -23,9 +23,14 @@
                 <a href="#about">About</a>
                 <a href="#contact">Contact</a>
             </div>
-            <div class="nav-auth">
+            <div class="nav-auth" id="authButtons">
                 <a href="index.html" class="btn-login">Login</a>
                 <a href="register.html" class="btn-register">Register</a>
+            </div>
+            <div class="nav-auth nav-user" id="userSection" style="display: none;">
+                <span class="user-greeting" id="userGreeting">Welcome!</span>
+                <a href="#" class="btn-register" id="dashboardBtn">Dashboard</a>
+                <a href="#" class="btn-logout" id="logoutBtn">Logout</a>
             </div>
             <button class="nav-toggle" id="navToggle">☰</button>
         </div>
@@ -371,17 +376,17 @@
     </footer>
 
     <script>
-        // Mobile Navigation Toggle
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.querySelector('.nav-links');
-        const navAuth = document.querySelector('.nav-auth');
+        const navAuth = document.getElementById('authButtons');
+        const navUser = document.getElementById('userSection');
 
         navToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
             navAuth.classList.toggle('active');
+            navUser.classList.toggle('active');
         });
 
-        // Smooth Scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
@@ -391,14 +396,12 @@
                         behavior: 'smooth',
                         block: 'start'
                     });
-                    // Close mobile menu
                     navLinks.classList.remove('active');
                     navAuth.classList.remove('active');
                 }
             });
         });
 
-        // Navbar Background on Scroll
         window.addEventListener('scroll', () => {
             const navbar = document.querySelector('.navbar');
             if (window.scrollY > 50) {
@@ -408,12 +411,63 @@
             }
         });
 
-        // Contact Form
         document.getElementById('contactForm').addEventListener('submit', (e) => {
             e.preventDefault();
             alert('Thank you for your message! We will get back to you soon.');
             e.target.reset();
         });
+
+        function checkUserLogin() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            const authButtons = document.getElementById('authButtons');
+            const userSection = document.getElementById('userSection');
+            const userGreeting = document.getElementById('userGreeting');
+            const heroGetStarted = document.querySelector('.hero-buttons .btn-primary');
+
+            if (currentUser) {
+                authButtons.style.display = 'none';
+                userSection.style.display = 'flex';
+                userGreeting.textContent = `Hi, ${currentUser.name.split(' ')[0]}!`;
+
+                if (heroGetStarted) {
+                    heroGetStarted.textContent = 'Go to Dashboard';
+                    heroGetStarted.href = '#';
+                    heroGetStarted.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        redirectToDashboard(currentUser.role);
+                    });
+                }
+            } else {
+                authButtons.style.display = 'flex';
+                userSection.style.display = 'none';
+            }
+        }
+
+        function redirectToDashboard(role) {
+            const paths = {
+                patient: 'pages/patient/patient-dashboard.html',
+                doctor: 'pages/doctor/doctor-dashboard.html',
+                admin: 'pages/admin/admin-dashboard.html'
+            };
+            window.location.href = paths[role] || 'index.html';
+        }
+
+        document.getElementById('dashboardBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (currentUser) {
+                redirectToDashboard(currentUser.role);
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('currentUser');
+            checkUserLogin();
+            window.location.reload();
+        });
+
+        checkUserLogin();
     </script>
 </body>
 
