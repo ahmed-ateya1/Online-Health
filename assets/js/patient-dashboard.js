@@ -79,13 +79,15 @@ async function loadDoctors() {
     const doctors = await DB.getDoctors();
     const select = document.querySelector('#doctorSelect');
     select.innerHTML = '<option value="">Choose a doctor...</option>';
-    doctors.forEach(doctor => {
+    doctors.forEach(doc => {
         const option = document.createElement('option');
-        option.value = doctor.id;
-        option.textContent = `Dr. ${doctor.name} - ${doctor.specialty}`;
+        option.value = doc.id;
+        option.textContent = `Dr. ${doc.name} - ${doc.specialty}`;
         select.appendChild(option);
-    });
+    })
 }
+
+
 
 function setMinDate() {
     const today = new Date().toISOString().split('T')[0];
