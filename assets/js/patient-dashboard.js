@@ -1,4 +1,3 @@
-// Patient Dashboard JavaScript
 
 let currentUser = null;
 
@@ -13,8 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function initializeDashboard() {
-    document.getElementById('userName').textContent = currentUser.name;
-    document.getElementById('welcomeMessage').textContent = `Welcome, ${currentUser.name}!`;
+    document.querySelector('#userName').textContent = currentUser.name;
+    document.querySelector('#welcomeMessage').textContent = `Welcome, ${currentUser.name}!`;
 
     setupEventListeners();
     loadProfile();
@@ -22,7 +21,7 @@ function initializeDashboard() {
 }
 
 function setupEventListeners() {
-    document.getElementById('logoutBtn').addEventListener('click', function () {
+    document.querySelector('#logoutBtn').addEventListener('click', function () {
         DB.logout();
         Toast.success('Logged out successfully!');
         setTimeout(() => window.location.href = '../../index.html', 1000);
@@ -37,7 +36,7 @@ function setupEventListeners() {
             tabBtns.forEach(b => b.classList.remove('active'));
             tabContents.forEach(c => c.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`#${tabName}`).classList.add('active');
 
             if (tabName === 'appointments') loadAppointments();
             else if (tabName === 'records') loadMedicalRecords();
@@ -45,22 +44,22 @@ function setupEventListeners() {
         });
     });
 
-    document.getElementById('updateProfileBtn').addEventListener('click', updateProfile);
+    document.querySelector('#updateProfileBtn').addEventListener('click', updateProfile);
 
-    document.getElementById('bookAppointmentBtn').addEventListener('click', bookAppointment);
+    document.querySelector('#bookAppointmentBtn').addEventListener('click', bookAppointment);
 }
 
 function loadProfile() {
-    document.getElementById('profileName').value = currentUser.name;
-    document.getElementById('profileEmail').value = currentUser.email;
-    document.getElementById('profilePhone').value = currentUser.phone || '';
-    document.getElementById('profileAddress').value = currentUser.address || '';
+    document.querySelector('#profileName').value = currentUser.name;
+    document.querySelector('#profileEmail').value = currentUser.email;
+    document.querySelector('#profilePhone').value = currentUser.phone || '';
+    document.querySelector('#profileAddress').value = currentUser.address || '';
 }
 
 async function updateProfile() {
-    const name = document.getElementById('profileName').value.trim();
-    const phone = document.getElementById('profilePhone').value.trim();
-    const address = document.getElementById('profileAddress').value.trim();
+    const name = document.querySelector('#profileName').value.trim();
+    const phone = document.querySelector('#profilePhone').value.trim();
+    const address = document.querySelector('#profileAddress').value.trim();
 
     if (!name) {
         Toast.error('Name is required');
@@ -71,14 +70,14 @@ async function updateProfile() {
     currentUser = updatedUser;
     DB.setCurrentUser(updatedUser);
 
-    document.getElementById('userName').textContent = name;
-    document.getElementById('welcomeMessage').textContent = `Welcome, ${name}!`;
+    document.querySelector('#userName').textContent = name;
+    document.querySelector('#welcomeMessage').textContent = `Welcome, ${name}!`;
     Toast.success('Profile updated successfully!');
 }
 
 async function loadDoctors() {
     const doctors = await DB.getDoctors();
-    const select = document.getElementById('doctorSelect');
+    const select = document.querySelector('#doctorSelect');
     select.innerHTML = '<option value="">Choose a doctor...</option>';
     doctors.forEach(doctor => {
         const option = document.createElement('option');
@@ -90,14 +89,14 @@ async function loadDoctors() {
 
 function setMinDate() {
     const today = new Date().toISOString().split('T')[0];
-    document.getElementById('appointmentDate').setAttribute('min', today);
+    document.querySelector('#appointmentDate').setAttribute('min', today);
 }
 
 async function bookAppointment() {
-    const doctorId = document.getElementById('doctorSelect').value;
-    const date = document.getElementById('appointmentDate').value;
-    const time = document.getElementById('appointmentTime').value;
-    const reason = document.getElementById('appointmentReason').value.trim();
+    const doctorId = document.querySelector('#doctorSelect').value;
+    const date = document.querySelector('#appointmentDate').value;
+    const time = document.querySelector('#appointmentTime').value;
+    const reason = document.querySelector('#appointmentReason').value.trim();
 
     if (!doctorId || !date || !time || !reason) {
         Toast.error('Please fill in all fields');
@@ -121,16 +120,16 @@ async function bookAppointment() {
 
     Toast.success('Appointment booked successfully!');
 
-    document.getElementById('doctorSelect').value = '';
-    document.getElementById('appointmentDate').value = '';
-    document.getElementById('appointmentTime').value = '';
-    document.getElementById('appointmentReason').value = '';
+    document.querySelector('#doctorSelect').value = '';
+    document.querySelector('#appointmentDate').value = '';
+    document.querySelector('#appointmentTime').value = '';
+    document.querySelector('#appointmentReason').value = '';
 }
 
 async function loadAppointments() {
     const appointments = await DB.getAppointments();
     const patientAppointments = appointments.filter(a => a.patientId === currentUser.id);
-    const list = document.getElementById('appointmentsList');
+    const list = document.querySelector('#appointmentsList');
 
     if (patientAppointments.length === 0) {
         list.innerHTML = '<div class="empty-state">No appointments found. Book your first appointment!</div>';
@@ -153,7 +152,7 @@ async function loadAppointments() {
 async function loadMedicalRecords() {
     const records = await DB.getMedicalRecords();
     const patientRecords = records.filter(r => r.patientId === currentUser.id);
-    const list = document.getElementById('recordsList');
+    const list = document.querySelector('#recordsList');
 
     if (patientRecords.length === 0) {
         list.innerHTML = '<div class="empty-state">No medical records found.</div>';
