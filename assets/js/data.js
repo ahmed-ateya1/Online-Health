@@ -1,6 +1,5 @@
 const API_URL = 'http://localhost:3000';
-
-const DB = {
+ const DB = {
     async getUsers() {
         const res = await fetch(`${API_URL}/users`);
         return res.json();
