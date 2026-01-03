@@ -10,36 +10,24 @@
       "createdAt": "2024-01-01T00:00:00.000Z"
     },
     {
-      "id": "ea74",
-      "name": "Ahmed Ateya",
-      "email": "a@gmail.com",
-      "password": "123456",
-      "role": "patient",
-      "approved": true,
-      "specialty": null,
-      "createdAt": "2025-12-30T00:49:24.652Z",
-      "phone": "01211958091",
-      "address": "Cairo"
-    },
-    {
-      "id": "14aa",
-      "name": "Ahmed Ragab",
-      "email": "doctor@gmail.com",
-      "password": "123456",
-      "role": "doctor",
-      "approved": true,
-      "specialty": "Neurology",
-      "createdAt": "2025-12-30T00:50:30.245Z"
-    },
-    {
-      "id": "ec1b",
-      "name": "Ahmed Ateya",
+      "id": "d256",
+      "name": "ahmed ateya",
       "email": "ahmed@gmail.com",
+      "password": "123123",
+      "role": "patient",
+      "approved": true,
+      "specialty": null,
+      "createdAt": "2026-01-03T18:47:50.126Z"
+    },
+    {
+      "id": "a1c4",
+      "name": "aaa",
+      "email": "aaa@gmail.com",
       "password": "123456",
       "role": "patient",
       "approved": true,
       "specialty": null,
-      "createdAt": "2026-01-01T22:01:28.347Z"
+      "createdAt": "2026-01-03T18:56:27.099Z"
     }
   ],
   "appointments": [
@@ -55,7 +43,47 @@
       "reason": "aaaa",
       "status": "pending",
       "createdAt": "2025-12-30T00:52:43.166Z"
+    },
+    {
+      "id": "0d89",
+      "patientId": "47ed",
+      "patientName": "Ahmed Ateya",
+      "doctorId": "14aa",
+      "doctorName": "Ahmed Ragab",
+      "doctorSpecialty": "Neurology",
+      "date": "2026-01-06",
+      "time": "12:41",
+      "reason": "aaaa",
+      "status": "pending",
+      "createdAt": "2026-01-03T18:41:45.961Z"
+    },
+    {
+      "id": "7751",
+      "patientId": "d256",
+      "patientName": "ahmed ateya",
+      "doctorId": "a4e1",
+      "doctorName": "Mohamed Hamed",
+      "doctorSpecialty": "ENT (Ear, Nose, Throat)",
+      "date": "2026-01-19",
+      "time": "12:48",
+      "reason": "aaaaa",
+      "status": "completed",
+      "createdAt": "2026-01-03T18:48:19.789Z"
     }
   ],
-  "medicalRecords": []
+  "medicalRecords": [
+    {
+      "id": "536e",
+      "patientId": "d256",
+      "patientName": "ahmed ateya",
+      "doctorId": "a4e1",
+      "doctorName": "Mohamed Hamed",
+      "appointmentId": "7751",
+      "date": "2026-01-19",
+      "diagnosis": "aaaa",
+      "prescription": "aaaa",
+      "notes": "aaaaa",
+      "createdAt": "2026-01-03T18:49:16.635Z"
+    }
+  ]
 }

@@ -1,4 +1,3 @@
-
 const SPECIALTIES = [
     'General Practice',
     'Internal Medicine',
@@ -99,7 +98,7 @@ document.getElementById('registerBtn').addEventListener('click', async function 
         ? 'Registration successful! Pending admin approval.'
         : 'Registration successful! Redirecting to login...';
     Toast.success(msg);
-    setTimeout(() => window.location.href = 'index.html', 2000);
+    window.location.href = 'index.html';
 });
 
 document.addEventListener('keypress', function (e) {

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - Online Health System</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/patient-dashboard.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">Online Health System</div>
+        <div class="navbar-user">
+            <span class="user-name" id="userName">Welcome</span>
+            <button class="btn-logout" id="logoutBtn">Log Out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="welcomeMessage">Welcome to Your Dashboard</h1>
+            <p>Manage your health appointments and records</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="profile">My Profile</button>
+            <button class="tab-btn" data-tab="book">Book Appointment</button>
+            <button class="tab-btn" data-tab="appointments">My Appointments</button>
+            <button class="tab-btn" data-tab="records">Medical Records</button>
+        </div>
+
+        <div id="profile" class="tab-content active">
+            <div class="card">
+                <h2>Profile Information</h2>
+                <div class="form-group">
+                    <label for="profileName">Full Name</label>
+                    <input type="text" id="profileName">
+                </div>
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="profilePhone">Phone Number</label>
+                    <input type="tel" id="profilePhone" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label for="profileAddress">Address</label>
+                    <textarea id="profileAddress" rows="3" placeholder="Enter your address"></textarea>
+                </div>
+                <button class="btn btn-primary" id="updateProfileBtn">Update Profile</button>
+            </div>
+        </div>
+
+        <div id="book" class="tab-content">
+            <div class="card">
+                <h2>Book New Appointment</h2>
+                <div class="form-group">
+                    <label for="doctorSelect">Select Doctor</label>
+                    <select id="doctorSelect">
+                        <option value="">Choose a doctor...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Preferred Date</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Preferred Time</label>
+                    <input type="time" id="appointmentTime">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentReason">Reason for Visit</label>
+                    <textarea id="appointmentReason" rows="4"
+                        placeholder="Describe your symptoms or reason for visit"></textarea>
+                </div>
+                <button class="btn btn-primary" id="bookAppointmentBtn">Book Appointment</button>
+            </div>
+        </div>
+
+        <div id="appointments" class="tab-content">
+            <div class="card">
+                <h2>My Appointments</h2>
+                <ul class="appointments-list" id="appointmentsList"></ul>
+            </div>
+        </div>
+
+        <div id="records" class="tab-content">
+            <div class="card">
+                <h2>Medical Records</h2>
+                <ul class="records-list" id="recordsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/data.js"></script>
+    <script src="../../assets/js/toast.js"></script>
+    <script src="../../assets/js/patient-dashboard.js"></script>
+</body>
+
+</html>

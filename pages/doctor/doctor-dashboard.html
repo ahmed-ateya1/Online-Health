@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - Online Health System</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/doctor-dashboard.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">Online Health System</div>
+        <div class="navbar-user">
+            <span class="user-name" id="userName">Welcome</span>
+            <button class="btn-logout" id="logoutBtn">Log Out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="welcomeMessage">Welcome to Your Dashboard</h1>
+            <p>Manage your appointments and patient records</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="appointments">Appointments</button>
+            <button class="tab-btn" data-tab="patients">My Patients</button>
+        </div>
+
+        <div id="appointments" class="tab-content active">
+            <div class="card">
+                <h2>Patient Appointments</h2>
+                <ul class="appointments-list" id="appointmentsList"></ul>
+            </div>
+        </div>
+
+        <div id="patients" class="tab-content">
+            <div class="card">
+                <h2>My Patients</h2>
+                <ul class="patients-list" id="patientsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="prescriptionModal" class="modal">
+        <div class="modal-content">
+            <h2>Add Prescription & Medical Record</h2>
+            <div class="form-group">
+                <label>Patient Name</label>
+                <input type="text" id="modalPatientName" disabled>
+            </div>
+            <div class="form-group">
+                <label for="diagnosis">Diagnosis</label>
+                <input type="text" id="diagnosis" placeholder="Enter diagnosis">
+            </div>
+            <div class="form-group">
+                <label for="prescription">Prescription</label>
+                <textarea id="prescription" rows="3" placeholder="Enter prescription details"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" rows="3" placeholder="Enter any additional notes"></textarea>
+            </div>
+            <button class="btn btn-primary" id="savePrescriptionBtn">Save Record</button>
+            <button class="btn btn-secondary" id="closeModalBtn">Cancel</button>
+        </div>
+    </div>
+
+    <script src="../../assets/js/data.js"></script>
+    <script src="../../assets/js/toast.js"></script>
+    <script src="../../assets/js/doctor-dashboard.js"></script>
+</body>
+
+</html>

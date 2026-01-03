@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Online Health System</title>
+    <link rel="stylesheet" href="../../assets/css/common.css">
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="navbar-brand"> Online Health System - Admin Panel</div>
+        <div class="navbar-user">
+            <span class="user-name" id="userName">Welcome</span>
+            <button class="btn-logout" id="logoutBtn">Log Out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="welcomeMessage">Admin Dashboard</h1>
+            <p>Manage users, doctors, and system reports</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Users</h3>
+                <div class="number" id="totalUsers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Doctors</h3>
+                <div class="number" id="totalDoctors">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <div class="number" id="totalPatients">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Approvals</h3>
+                <div class="number" id="pendingApprovals">0</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="doctors">Doctor Management</button>
+            <button class="tab-btn" data-tab="patients">Patient Management</button>
+            <button class="tab-btn" data-tab="reports">Appointments Report</button>
+        </div>
+
+        <div id="doctors" class="tab-content active">
+            <div class="card">
+                <h2>Doctor Accounts</h2>
+                <ul class="users-list" id="doctorsList"></ul>
+            </div>
+        </div>
+
+        <div id="patients" class="tab-content">
+            <div class="card">
+                <h2>Patient Accounts</h2>
+                <ul class="users-list" id="patientsList"></ul>
+            </div>
+        </div>
+
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <h2>All Appointments</h2>
+                <ul class="appointments-list" id="appointmentsList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/data.js"></script>
+    <script src="../../assets/js/toast.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+</body>
+
+</html>
