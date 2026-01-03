@@ -22,14 +22,12 @@ function initializeDashboard() {
 }
 
 function setupEventListeners() {
-    // Logout
     document.getElementById('logoutBtn').addEventListener('click', function () {
         DB.logout();
         Toast.success('Logged out successfully!');
         setTimeout(() => window.location.href = '../../index.html', 1000);
     });
 
-    // Tabs
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
@@ -47,10 +45,8 @@ function setupEventListeners() {
         });
     });
 
-    // Update Profile
     document.getElementById('updateProfileBtn').addEventListener('click', updateProfile);
 
-    // Book Appointment
     document.getElementById('bookAppointmentBtn').addEventListener('click', bookAppointment);
 }
 
@@ -125,7 +121,6 @@ async function bookAppointment() {
 
     Toast.success('Appointment booked successfully!');
 
-    // Reset form
     document.getElementById('doctorSelect').value = '';
     document.getElementById('appointmentDate').value = '';
     document.getElementById('appointmentTime').value = '';
@@ -153,6 +148,7 @@ async function loadAppointments() {
         </li>
     `).join('');
 }
+
 
 async function loadMedicalRecords() {
     const records = await DB.getMedicalRecords();
