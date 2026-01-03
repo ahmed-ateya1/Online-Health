@@ -87,8 +87,6 @@ async function loadDoctors() {
     })
 }
 
-
-
 function setMinDate() {
     const today = new Date().toISOString().split('T')[0];
     document.querySelector('#appointmentDate').setAttribute('min', today);
@@ -101,32 +99,32 @@ async function bookAppointment() {
     const reason = document.querySelector('#appointmentReason').value.trim();
 
     if (!doctorId || !date || !time || !reason) {
-        Toast.error('Please fill in all fields');
+        Toast.error('Please fill in all fields')
         return;
     }
 
     const users = await DB.getUsers();
-    const doctor = users.find(u => u.id === doctorId);
+    const doctor = users.find(u => u.id === doctorId); 
 
     await DB.addAppointment({
         patientId: currentUser.id,
         patientName: currentUser.name,
-        doctorId: doctorId,
+        doctorId: doctor.id,
         doctorName: doctor.name,
         doctorSpecialty: doctor.specialty,
-        date: date,
+        date : date,
         time: time,
         reason: reason,
-        status: 'pending'
+        status : 'pending'
     });
-
-    Toast.success('Appointment booked successfully!');
-
-    document.querySelector('#doctorSelect').value = '';
-    document.querySelector('#appointmentDate').value = '';
-    document.querySelector('#appointmentTime').value = '';
-    document.querySelector('#appointmentReason').value = '';
+    
+    Toast.success('Appointment booked successfully!')
+    doctorId = '';
+    date='';
+    time='';
+    reason='';
 }
+
 
 async function loadAppointments() {
     const appointments = await DB.getAppointments();
