@@ -17,13 +17,15 @@
       "role": "patient",
       "approved": true,
       "specialty": null,
-      "createdAt": "2026-01-03T18:47:50.126Z"
+      "createdAt": "2026-01-03T18:47:50.126Z",
+      "phone": "01211958091",
+      "address": "aaa"
     },
     {
       "id": "ce68",
       "name": "Khaled",
       "email": "f19@gmail.com",
-      "password": "شاةثي123",
+      "password": "123456",
       "role": "patient",
       "approved": true,
       "specialty": null,
@@ -35,11 +37,21 @@
       "id": "9b53",
       "name": "doctor1",
       "email": "doc@gmail.com",
-      "password": "شاةثي123",
+      "password": "123456",
       "role": "doctor",
       "approved": true,
       "specialty": "Surgery",
       "createdAt": "2026-01-03T20:16:32.968Z"
+    },
+    {
+      "id": "ed3b",
+      "name": "Ahmed Ateya",
+      "email": "ahmed1@gmail.com",
+      "password": "123456",
+      "role": "doctor",
+      "approved": true,
+      "specialty": "Orthopedics",
+      "createdAt": "2026-01-07T11:21:52.983Z"
     }
   ],
   "appointments": [
@@ -107,6 +119,19 @@
       "reason": "xxxxxxx",
       "status": "pending",
       "createdAt": "2026-01-03T20:59:06.787Z"
+    },
+    {
+      "id": "2214",
+      "patientId": "d256",
+      "patientName": "ahmed ateya",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "doctorSpecialty": "Orthopedics",
+      "date": "2026-01-08",
+      "time": "13:37",
+      "reason": "aaaa",
+      "status": "completed",
+      "createdAt": "2026-01-07T11:24:56.364Z"
     }
   ],
   "medicalRecords": [
@@ -135,6 +160,402 @@
       "prescription": "tt",
       "notes": "ttt",
       "createdAt": "2026-01-03T20:21:23.293Z"
+    },
+    {
+      "id": "6c31",
+      "patientId": "d256",
+      "patientName": "ahmed ateya",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "appointmentId": "2214",
+      "date": "2026-01-08",
+      "diagnosis": "aaaa",
+      "prescription": "aaaa",
+      "notes": "aaa",
+      "createdAt": "2026-01-07T11:25:51.518Z"
+    }
+  ],
+  "notifications": [],
+  "availability": [
+    {
+      "id": "c469",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "13:37",
+      "endTime": "13:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.831Z"
+    },
+    {
+      "id": "3b2e",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "13:52",
+      "endTime": "14:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.841Z"
+    },
+    {
+      "id": "5754",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "14:07",
+      "endTime": "14:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.849Z"
+    },
+    {
+      "id": "60ca",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "14:22",
+      "endTime": "14:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.857Z"
+    },
+    {
+      "id": "77b5",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "14:37",
+      "endTime": "14:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.864Z"
+    },
+    {
+      "id": "68ec",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "14:52",
+      "endTime": "15:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.872Z"
+    },
+    {
+      "id": "91e3",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "15:07",
+      "endTime": "15:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.880Z"
+    },
+    {
+      "id": "7cd0",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "15:22",
+      "endTime": "15:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.888Z"
+    },
+    {
+      "id": "471d",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "15:37",
+      "endTime": "15:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.896Z"
+    },
+    {
+      "id": "ef7f",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "15:52",
+      "endTime": "16:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.904Z"
+    },
+    {
+      "id": "0c90",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "16:07",
+      "endTime": "16:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.911Z"
+    },
+    {
+      "id": "10cf",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "16:22",
+      "endTime": "16:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.918Z"
+    },
+    {
+      "id": "281d",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "16:37",
+      "endTime": "16:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.925Z"
+    },
+    {
+      "id": "d571",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "16:52",
+      "endTime": "17:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.932Z"
+    },
+    {
+      "id": "e75c",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "17:07",
+      "endTime": "17:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.940Z"
+    },
+    {
+      "id": "c22e",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "17:22",
+      "endTime": "17:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.947Z"
+    },
+    {
+      "id": "7d77",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "17:37",
+      "endTime": "17:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.955Z"
+    },
+    {
+      "id": "a7f1",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "17:52",
+      "endTime": "18:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.962Z"
+    },
+    {
+      "id": "532f",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "18:07",
+      "endTime": "18:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.970Z"
+    },
+    {
+      "id": "95e6",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "18:22",
+      "endTime": "18:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.977Z"
+    },
+    {
+      "id": "38f8",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "18:37",
+      "endTime": "18:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.984Z"
+    },
+    {
+      "id": "aa32",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "18:52",
+      "endTime": "19:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.991Z"
+    },
+    {
+      "id": "304d",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "19:07",
+      "endTime": "19:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:49.998Z"
+    },
+    {
+      "id": "caa7",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "19:22",
+      "endTime": "19:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.006Z"
+    },
+    {
+      "id": "9847",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "19:37",
+      "endTime": "19:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.013Z"
+    },
+    {
+      "id": "2fd5",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "19:52",
+      "endTime": "20:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.021Z"
+    },
+    {
+      "id": "032f",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "20:07",
+      "endTime": "20:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.029Z"
+    },
+    {
+      "id": "91c1",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "20:22",
+      "endTime": "20:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.036Z"
+    },
+    {
+      "id": "5575",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "20:37",
+      "endTime": "20:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.044Z"
+    },
+    {
+      "id": "2d02",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "20:52",
+      "endTime": "21:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.051Z"
+    },
+    {
+      "id": "9a2a",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "21:07",
+      "endTime": "21:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.058Z"
+    },
+    {
+      "id": "8486",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "21:22",
+      "endTime": "21:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.073Z"
+    },
+    {
+      "id": "c27c",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "21:37",
+      "endTime": "21:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.080Z"
+    },
+    {
+      "id": "41d4",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "21:52",
+      "endTime": "22:07",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.087Z"
+    },
+    {
+      "id": "deb9",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "22:07",
+      "endTime": "22:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.095Z"
+    },
+    {
+      "id": "dc18",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "22:22",
+      "endTime": "22:37",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.103Z"
+    },
+    {
+      "id": "834f",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "22:37",
+      "endTime": "22:52",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.110Z"
+    },
+    {
+      "id": "9cd1",
+      "doctorId": "ed3b",
+      "doctorName": "Ahmed Ateya",
+      "date": "2026-01-08",
+      "startTime": "23:07",
+      "endTime": "23:22",
+      "booked": false,
+      "createdAt": "2026-01-07T11:22:50.125Z"
     }
   ]
 }

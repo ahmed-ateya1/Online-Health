@@ -27,6 +27,7 @@
         <div class="tabs">
             <button class="tab-btn active" data-tab="appointments">Appointments</button>
             <button class="tab-btn" data-tab="patients">My Patients</button>
+            <button class="tab-btn" data-tab="availability">Set Availability</button>
         </div>
 
         <div id="appointments" class="tab-content active">
@@ -41,6 +42,49 @@
                 <h2>My Patients</h2>
                 <ul class="patients-list" id="patientsList"></ul>
             </div>
+        </div>
+
+        <div id="availability" class="tab-content">
+            <div class="card">
+                <h2>Set Available Time Slots</h2>
+                <p class="availability-info">Define your available time slots. Patients can only book during your
+                    available times.</p>
+                <div class="availability-form">
+                    <div class="form-group">
+                        <label for="availabilityDate">Date</label>
+                        <input type="date" id="availabilityDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="availabilityStartTime">Start Time</label>
+                        <input type="time" id="availabilityStartTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="availabilityEndTime">End Time</label>
+                        <input type="time" id="availabilityEndTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="slotDuration">Slot Duration (minutes)</label>
+                        <select id="slotDuration">
+                            <option value="15">15 minutes</option>
+                            <option value="30" selected>30 minutes</option>
+                            <option value="45">45 minutes</option>
+                            <option value="60">60 minutes</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="addAvailabilityBtn">Add Time Slots</button>
+                </div>
+                <h3 class="mt-20">Your Available Slots</h3>
+                <ul class="availability-list" id="availabilityList"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medical Records Modal -->
+    <div id="recordsModal" class="modal">
+        <div class="modal-content modal-lg">
+            <h2>Medical Records for <span id="recordsModalPatientName"></span></h2>
+            <ul class="records-list" id="patientRecordsList"></ul>
+            <button class="btn btn-secondary" id="closeRecordsModalBtn">Close</button>
         </div>
     </div>
 

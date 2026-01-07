@@ -1,6 +1,7 @@
 
 let currentUser = null;
 let currentAppointment = null;
+let currentPatientForRecords = null;
 
 document.addEventListener('DOMContentLoaded', function () {
     currentUser = DB.getCurrentUser();
@@ -18,6 +19,12 @@ function initializeDashboard() {
 
     setupEventListeners();
     loadAppointments();
+    setMinAvailabilityDate();
+}
+
+function setMinAvailabilityDate() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('availabilityDate').setAttribute('min', today);
 }
 
 function setupEventListeners() {
@@ -40,11 +47,14 @@ function setupEventListeners() {
 
             if (tabName === 'appointments') loadAppointments();
             else if (tabName === 'patients') loadPatients();
+            else if (tabName === 'availability') loadAvailability();
         });
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     document.getElementById('savePrescriptionBtn').addEventListener('click', savePrescription);
+    document.getElementById('addAvailabilityBtn').addEventListener('click', addAvailability);
+    document.getElementById('closeRecordsModalBtn').addEventListener('click', closeRecordsModal);
 }
 
 async function loadAppointments() {
@@ -146,16 +156,174 @@ async function loadPatients() {
     list.innerHTML = patientIds.map(patientId => {
         const patient = users.find(u => u.id === patientId);
         if (!patient) return '';
-        const patientRecords = records.filter(r => r.patientId === patientId && r.doctorId === currentUser.id);
+        // Show ALL medical records for this patient (from all doctors)
+        const allPatientRecords = records.filter(r => r.patientId === patientId);
         const patientAppts = doctorAppointments.filter(a => a.patientId === patientId);
         return `
             <li class="patient-item">
-                <h3>${patient.name}</h3>
-                <p><strong>Email:</strong> ${patient.email}</p>
-                <p><strong>Phone:</strong> ${patient.phone || 'Not provided'}</p>
-                <p><strong>Total Appointments:</strong> ${patientAppts.length}</p>
-                <p><strong>Medical Records:</strong> ${patientRecords.length}</p>
+                <div class="patient-info">
+                    <h3>${patient.name}</h3>
+                    <p><strong>Email:</strong> ${patient.email}</p>
+                    <p><strong>Phone:</strong> ${patient.phone || 'Not provided'}</p>
+                    <p><strong>Total Appointments with you:</strong> ${patientAppts.length}</p>
+                    <p><strong>Total Medical Records:</strong> ${allPatientRecords.length}</p>
+                </div>
+                <div class="patient-actions">
+                    <button class="btn btn-primary" onclick="viewPatientRecords('${patientId}', '${patient.name}')">View All Records</button>
+                </div>
             </li>
         `;
     }).join('');
 }
+
+window.viewPatientRecords = async function (patientId, patientName) {
+    currentPatientForRecords = patientId;
+    const records = await DB.getMedicalRecords();
+    const patientRecords = records.filter(r => r.patientId === patientId);
+
+    document.getElementById('recordsModalPatientName').textContent = patientName;
+    const list = document.getElementById('patientRecordsList');
+
+    if (patientRecords.length === 0) {
+        list.innerHTML = '<div class="empty-state">No medical records found for this patient.</div>';
+    } else {
+        patientRecords.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        list.innerHTML = patientRecords.map(record => `
+            <li class="record-item">
+                <h4>Visit on ${record.date}</h4>
+                <p><strong>Doctor:</strong> Dr. ${record.doctorName}</p>
+                <p><strong>Diagnosis:</strong> ${record.diagnosis}</p>
+                <p><strong>Prescription:</strong> ${record.prescription}</p>
+                <p><strong>Notes:</strong> ${record.notes || 'No notes'}</p>
+            </li>
+        `).join('');
+    }
+
+    document.getElementById('recordsModal').classList.add('show');
+};
+
+function closeRecordsModal() {
+    document.getElementById('recordsModal').classList.remove('show');
+    currentPatientForRecords = null;
+}
+
+// Availability Functions
+async function addAvailability() {
+    const date = document.getElementById('availabilityDate').value;
+    const startTime = document.getElementById('availabilityStartTime').value;
+    const endTime = document.getElementById('availabilityEndTime').value;
+    const duration = parseInt(document.getElementById('slotDuration').value);
+
+    if (!date || !startTime || !endTime) {
+        Toast.error('Please fill in all fields');
+        return;
+    }
+
+    if (startTime >= endTime) {
+        Toast.error('End time must be after start time');
+        return;
+    }
+
+    // Generate time slots based on duration
+    const slots = generateTimeSlots(startTime, endTime, duration);
+
+    if (slots.length === 0) {
+        Toast.error('No valid slots could be generated');
+        return;
+    }
+
+    // Add each slot
+    for (const slot of slots) {
+        await DB.setDoctorAvailability({
+            doctorId: currentUser.id,
+            doctorName: currentUser.name,
+            date: date,
+            startTime: slot.start,
+            endTime: slot.end,
+            booked: false
+        });
+    }
+
+    Toast.success(`${slots.length} time slot(s) added successfully!`);
+    loadAvailability();
+
+    // Clear form
+    document.getElementById('availabilityDate').value = '';
+    document.getElementById('availabilityStartTime').value = '';
+    document.getElementById('availabilityEndTime').value = '';
+}
+
+function generateTimeSlots(startTime, endTime, duration) {
+    const slots = [];
+    let current = timeToMinutes(startTime);
+    const end = timeToMinutes(endTime);
+
+    while (current + duration <= end) {
+        const slotStart = minutesToTime(current);
+        const slotEnd = minutesToTime(current + duration);
+        slots.push({ start: slotStart, end: slotEnd });
+        current += duration;
+    }
+
+    return slots;
+}
+
+function timeToMinutes(time) {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+}
+
+function minutesToTime(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
+}
+
+async function loadAvailability() {
+    const availability = await DB.getDoctorAvailability(currentUser.id);
+    const appointments = await DB.getAppointments();
+    const list = document.getElementById('availabilityList');
+
+    if (availability.length === 0) {
+        list.innerHTML = '<div class="empty-state">No availability slots set. Add your available times above.</div>';
+        return;
+    }
+
+    // Sort by date and time
+    availability.sort((a, b) => {
+        const dateCompare = new Date(a.date) - new Date(b.date);
+        if (dateCompare !== 0) return dateCompare;
+        return a.startTime.localeCompare(b.startTime);
+    });
+
+    // Check which slots are booked
+    list.innerHTML = availability.map(slot => {
+        const isBooked = appointments.some(apt =>
+            apt.doctorId === currentUser.id &&
+            apt.date === slot.date &&
+            apt.time === slot.startTime &&
+            apt.status !== 'cancelled'
+        );
+
+        const isPast = new Date(slot.date + 'T' + slot.startTime) < new Date();
+
+        return `
+            <li class="availability-item ${isBooked ? 'booked' : ''} ${isPast ? 'past' : ''}">
+                <div class="slot-info">
+                    <strong>${new Date(slot.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</strong>
+                    <span>${slot.startTime} - ${slot.endTime}</span>
+                    ${isBooked ? '<span class="badge badge-booked">Booked</span>' : '<span class="badge badge-available">Available</span>'}
+                    ${isPast ? '<span class="badge badge-past">Past</span>' : ''}
+                </div>
+                ${!isBooked && !isPast ? `<button class="btn btn-delete btn-sm" onclick="deleteAvailability('${slot.id}')">Remove</button>` : ''}
+            </li>
+        `;
+    }).join('');
+}
+
+window.deleteAvailability = async function (slotId) {
+    if (!confirm('Are you sure you want to remove this time slot?')) return;
+    await DB.deleteDoctorAvailability(slotId);
+    Toast.success('Time slot removed');
+    loadAvailability();
+};

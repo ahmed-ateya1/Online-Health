@@ -18,6 +18,24 @@ function initializeDashboard() {
     setupEventListeners();
     loadProfile();
     setMinDate();
+    checkNotifications();
+}
+
+async function checkNotifications() {
+    const notifications = await DB.getUserNotifications(currentUser.id);
+    const unreadNotifications = notifications.filter(n => !n.read);
+
+    if (unreadNotifications.length > 0) {
+        showNotifications(unreadNotifications);
+    }
+}
+
+function showNotifications(notifications) {
+    notifications.forEach(notification => {
+        Toast.info(`${notification.title}: ${notification.message}`);
+        // Mark as read
+        DB.markNotificationRead(notification.id);
+    });
 }
 
 function setupEventListeners() {
@@ -45,8 +63,11 @@ function setupEventListeners() {
     });
 
     document.querySelector('#updateProfileBtn').addEventListener('click', updateProfile);
-
     document.querySelector('#bookAppointmentBtn').addEventListener('click', bookAppointment);
+
+    // Add event listeners for doctor and date selection to load available slots
+    document.querySelector('#doctorSelect').addEventListener('change', loadAvailableSlots);
+    document.querySelector('#appointmentDate').addEventListener('change', loadAvailableSlots);
 }
 
 function loadProfile() {
@@ -84,7 +105,52 @@ async function loadDoctors() {
         option.value = doc.id;
         option.textContent = `Dr. ${doc.name} - ${doc.specialty}`;
         select.appendChild(option);
-    })
+    });
+
+    // Clear time slots when reloading
+    const timeSelect = document.querySelector('#appointmentTime');
+    if (timeSelect.tagName === 'SELECT') {
+        timeSelect.innerHTML = '<option value="">Select a doctor and date first</option>';
+    }
+}
+
+async function loadAvailableSlots() {
+    const doctorId = document.querySelector('#doctorSelect').value;
+    const date = document.querySelector('#appointmentDate').value;
+    const timeContainer = document.querySelector('#appointmentTime').parentElement;
+
+    // Replace the time input with a select if not already done
+    let timeSelect = document.querySelector('#appointmentTime');
+    if (timeSelect.tagName !== 'SELECT') {
+        const newSelect = document.createElement('select');
+        newSelect.id = 'appointmentTime';
+        timeSelect.replaceWith(newSelect);
+        timeSelect = newSelect;
+    }
+
+    if (!doctorId || !date) {
+        timeSelect.innerHTML = '<option value="">Select a doctor and date first</option>';
+        return;
+    }
+
+    // Get available slots for this doctor on this date
+    const availableSlots = await DB.getAvailableSlots(doctorId, date);
+
+    if (availableSlots.length === 0) {
+        timeSelect.innerHTML = '<option value="">No available slots for this date</option>';
+        return;
+    }
+
+    // Sort slots by time
+    availableSlots.sort((a, b) => a.startTime.localeCompare(b.startTime));
+
+    timeSelect.innerHTML = '<option value="">Select a time slot...</option>';
+    availableSlots.forEach(slot => {
+        const option = document.createElement('option');
+        option.value = slot.startTime;
+        option.textContent = `${slot.startTime} - ${slot.endTime}`;
+        timeSelect.appendChild(option);
+    });
 }
 
 function setMinDate() {
@@ -103,8 +169,16 @@ async function bookAppointment() {
         return;
     }
 
+    // Check if the slot is still available (double-booking prevention)
+    const isAvailable = await DB.isSlotAvailable(doctorId, date, time);
+    if (!isAvailable) {
+        Toast.error('This time slot has already been booked. Please select another time.');
+        loadAvailableSlots(); // Refresh available slots
+        return;
+    }
+
     const users = await DB.getUsers();
-    const doctor = users.find(u => u.id === doctorId); 
+    const doctor = users.find(u => u.id === doctorId);
 
     await DB.addAppointment({
         patientId: currentUser.id,
@@ -112,17 +186,19 @@ async function bookAppointment() {
         doctorId: doctor.id,
         doctorName: doctor.name,
         doctorSpecialty: doctor.specialty,
-        date : date,
+        date: date,
         time: time,
         reason: reason,
-        status : 'pending'
+        status: 'pending'
     });
-    
-    Toast.success('Appointment booked successfully!')
-    doctorId = '';
-    date='';
-    time='';
-    reason='';
+
+    Toast.success('Appointment booked successfully!');
+
+    // Clear form
+    document.querySelector('#doctorSelect').value = '';
+    document.querySelector('#appointmentDate').value = '';
+    document.querySelector('#appointmentTime').innerHTML = '<option value="">Select a doctor and date first</option>';
+    document.querySelector('#appointmentReason').value = '';
 }
 
 
